@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Merry Christmas 🎄</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #c62828, #2e7d32);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+.card {
+  position: relative;
+  background: rgba(255,255,255,0.15);
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  backdrop-filter: blur(6px);
+  max-width: 400px; /* bigger for long message */
+  z-index: 2;
+}
+.santa { 
+  font-size: 42px; 
+  margin-bottom: 10px; 
+  display: inline-block;
+  animation: wiggleHat 0.8s infinite alternate;
+}
+@keyframes wiggleHat {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-15deg); }
+  50% { transform: rotate(10deg); }
+  75% { transform: rotate(-10deg); }
+  100% { transform: rotate(5deg); }
+}
+h1 { font-size: 26px; margin-bottom: 15px; }
+button {
+  background: #ffffff;
+  color: #2e7d32;
+  border: none;
+  padding: 12px 26px;
+  font-size: 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+button:hover { transform: scale(1.05); }
+#msg {
+  display: none;
+  margin-top: 25px;
+  font-size: 18px;
+  line-height: 1.5;
+  animation: fadeIn 0.8s ease;
+  text-align: left; /* optional: makes long messages easier to read */
+}
+@keyframes fadeIn { from {opacity:0; transform:translateY(10px);} to {opacity:1; transform:translateY(0);} }
+.snowflake {
+  position: fixed;
+  top: -10px;
+  color: white;
+  user-select: none;
+  pointer-events: none;
+  animation: fall linear infinite;
+  z-index: 1;
+}
+@keyframes fall { to { transform: translateY(110vh); } }
+</style>
+</head>
+<body>
+
+<!-- Online audio (changed to Balisong) -->
+<audio id="music" preload="auto">
+  <source src="Balisong.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Create falling snow
+for (let i=0;i<50;i++){
+  let snow=document.createElement("div");
+  snow.className="snowflake";
+  snow.innerHTML="❄️";
+  snow.style.left=Math.random()*100+"vw";
+  snow.style.animationDuration=(Math.random()*3+3)+"s";
+  snow.style.fontSize=(Math.random()*12+10)+"px";
+  document.body.appendChild(snow);
+}
+
+// Show message and play music
+function show(){
+  const music=document.getElementById("music");
+  music.volume=0.6;
+  music.play().catch(()=>alert("Click again to enable sound 🔊"));
+  document.getElementById("msg").style.display="block";
+}
+</script>
+
+<div class="card">
+  <div class="santa">🎅🎅🎅</div>
+  <h1>🎄 Touch this 🎄</h1>
+  <button onclick="show()">Touch Me</button>
+  <div id="msg">
+    Hello Kevz! I wrote this because I find myself grateful in quiet ways for your kindness, your love, and the light you bring into my days when I am surrounded by darkness.<br>
+    Thank you for being someone who makes ordinary moments feel safe and worthwhile.<br>
+    I know this is your first Christmas having a gf like me :P.<br>
+    And also, I want to wish you and your fam a Merry Christmas filled with warmth, laughter, and peace.<br>
+    Believe it or not, NEVER IN MY LIFE HAVE I BEEN MORE SURE to the guys that I dated before.<br>
+    I hope we get to celebrate more Christmases together!<br>
+    So ya, Merry Christmas again my favorite nigga, 3. ❤️🎁✨
+  </div>
+</div>
+</body>
+</html>
